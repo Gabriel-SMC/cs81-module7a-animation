@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading Animation Simulator</title>
+</head>
+<body style="font-family: monospace; text-align: center; padding-top: 100px; background-color: #f4f4f4;">
+
+  <div id="loader" style="font-size: 2rem; margin-bottom: 20px;">Loading...</div>
+  <div id="percentage" style="font-size: 1.2rem; margin-bottom: 10px; color: #555;">0%</div>
+  <div id="status">Please wait</div>
+
+  <script>
+    function runLoadingAnimation() { // Function serves to set up the loading animation process for the viewer.
+      const loader = document.getElementById("loader");
+      const status = document.getElementById("status");
+      const frames = ["⏳", "⌛", ".", "..", "..."]; // Loops between the hourglass animation and a three-dotted loading animation.
+      let index = 0; // Begins the looping
+      let cycleCount = 0; // Keeps track with how many cycles will be looped.
+      const maxCycles = 10; // Sets the maximum amount of loops.
+
+      const interval = setInterval(() => { // Sets the function to loop until a specific number.
+        loader.textContent = frames[index % frames.length];
+        index++;
+        if (index % frames.length === 0) { // Uses (if... then) function to begin the loop and determine what it will do.
+          cycleCount++;
+        }
+        if (cycleCount >= maxCycles) { // Uses (if... then) function to ensure the loop ends upon reaching a certain number.
+          clearInterval(interval); // Stops the function from looping at a certain number.
+          loader.textContent = "✅";
+          status.textContent = "Done!";
+        }
+      }, 500);
+    }
+
+    runLoadingAnimation(); // Calls for the function to begin.
+  </script>
+
+</body>
+</html>
+
+<!-- One creative idea to add into the code is implementing a reference-centered system as a form of entertainment while the code loops. If the user keeps clicking on the hourclass icon, the code will phrase a line inspired by pop culture. Examples of this are:
+ - "Clicking on this hourglass as the website loads fills you with DETERMINATION." (Undertale-inspired line)
+ - "Congratulations. You are now playing with impatience." (Portal-inspired line)
+ - "Could you kindly not click on the hourglass - FOR FIVE SECONDS!?" (Shrek 2-inspired line) -->
